@@ -93,6 +93,7 @@ mod reader_workspace;
 mod repair_cancellation;
 mod repair_streaming;
 mod rev3_volumes;
+mod rewrite_header_encrypted_quick_open;
 mod rewrite_rar7_sources;
 mod rewrite_settings;
 mod rewrite_staging;

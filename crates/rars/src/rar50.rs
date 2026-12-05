@@ -1878,7 +1878,7 @@ pub(crate) fn recovery_end_header(
     };
     let mut specific = framing::HeaderScratch::<10>::new();
     specific.vint(end_flags);
-    let image = framing::HeaderImage::new(HEAD_END, 0, None, &specific, &[])?;
+    let image = framing::HeaderImage::new(HEAD_END, HFL_SKIP_IF_UNKNOWN, None, &specific, &[])?;
     let mut end = vec![0; image.image_len(keys.is_some(), 0)?];
     image.render_into_with_iv(keys.as_ref(), None, &[], &mut end)?;
     Ok(end)
